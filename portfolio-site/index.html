@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alex Rivera — Graphic & Brand Designer</title>
+<meta name="description" content="Alex Rivera is a graphic and brand designer crafting identities, product design, and visual systems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="index">
+
+<div id="nav-root"></div>
+
+<section class="hero">
+  <div class="hero-canvas-wrap" id="hero-canvas-wrap"><canvas id="hero-canvas"></canvas></div>
+  <div class="hero-fallback-orb"></div>
+  <div class="wrap">
+    <div class="hero-content">
+      <span class="eyebrow">Graphic & Brand Designer</span>
+      <h1>Design that moves people.</h1>
+      <p class="lead">I craft brand identities, digital products, and visual systems for companies who care about the details. Based in Los Angeles, working worldwide.</p>
+      <div class="hero-actions">
+        <a href="portfolio.html" class="btn btn-primary">View the work <span class="btn-arrow">→</span></a>
+        <a href="contact.html" class="btn btn-ghost">Start a project</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head left reveal">
+      <span class="eyebrow">Selected Work</span>
+      <h2>A few recent favorites</h2>
+      <p>Twenty projects live in the full portfolio — here are six to start with.</p>
+    </div>
+    <div class="grid grid-3 stagger" id="featured-grid"></div>
+    <div class="center mt-48">
+      <a href="portfolio.html" class="btn btn-ghost">See all 20 projects <span class="btn-arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="section-dark">
+  <div class="wrap">
+    <div class="grid grid-4" id="home-stats"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap two-col">
+    <div class="reveal">
+      <span class="eyebrow">Approach</span>
+      <h2>Strategy first, pixels second</h2>
+      <p class="lead mt-16" style="color:var(--ink);">Every identity, interface, or package I design starts as a strategic bet about how someone should feel and what they should do next — the visual system is how that bet gets executed.</p>
+      <a href="about.html" class="btn btn-ghost mt-32">More about my process <span class="btn-arrow">→</span></a>
+    </div>
+    <div class="reveal-scale">
+      <div class="thumb" style="background:linear-gradient(135deg,#0071E3,#7B61FF);aspect-ratio:1/1;align-items:center;justify-content:center;">
+        <span class="thumb-label" style="font-size:18px;">Process, not accidents</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-dark">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Kind words</span>
+      <h2>Trusted by teams who ship</h2>
+    </div>
+    <div class="grid grid-3 stagger" id="testimonials-preview"></div>
+    <div class="center mt-48">
+      <a href="testimonials.html" class="btn btn-light">Read all testimonials <span class="btn-arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap center reveal">
+    <span class="eyebrow">Let's work together</span>
+    <h2 style="font-size:clamp(30px,5vw,54px);">Have a project in mind?</h2>
+    <p class="lead mt-16" style="max-width:520px;margin:16px auto 0;">Tell me about it — I typically reply within one business day.</p>
+    <a href="contact.html" class="btn btn-primary mt-32">Get in touch <span class="btn-arrow">→</span></a>
+  </div>
+</section>
+
+<div id="footer-root"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/partials.js"></script>
+<script src="assets/js/pages.js"></script>
+<script>
+  // small extra: reuse testimonial cards for the homepage preview (first 3)
+  document.addEventListener('DOMContentLoaded', () => {
+    const root = document.getElementById('testimonials-preview');
+    if(root){
+      root.innerHTML = TESTIMONIALS.slice(0,3).map(t => `
+        <div class="card reveal">
+          <p style="font-size:16px;line-height:1.55;">"${t.quote}"</p>
+          <div style="display:flex;align-items:center;gap:14px;margin-top:24px;">
+            <div class="avatar" style="background:${t.color}">${t.initials}</div>
+            <div>
+              <div style="font-weight:600;font-size:14px;">${t.name}</div>
+              <div style="font-size:13px;color:rgba(255,255,255,0.55);">${t.title}</div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+      initReveal();
+    }
+  });
+</script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
